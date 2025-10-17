@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz Multicriterio para Evaluación</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        input[type="number"] { width: 60px; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Matriz Multicriterio para Evaluación</h1>
+    <p>Esta herramienta evalúa aspectos basados en criterios ponderados. Ingrese valores de 1 a 5 en los campos y los totales se calcularán automáticamente.</p>
+    
+    <table id="matrizTable">
+        <thead>
+            <tr>
+                <th>Aspecto a Evaluar</th>
+                <th>Viabilidad Política y Aceptación Social (35%)</th>
+                <th>Impacto en la Reducción de la Corrupción (25%)</th>
+                <th>Fomento de la Participación Ciudadana (25%)</th>
+                <th>Adaptabilidad y Flexibilidad (15%)</th>
+                <th>Total Ponderado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Sujetos regulados</td>
+                <td><input type="number" min="1" max="5" id="c1r1" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c2r1" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c3r1" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c4r1" oninput="calcularTotales()"></td>
+                <td id="totalr1">0.00</td>
+            </tr>
+            <tr>
+                <td>Registro de lobistas</td>
+                <td><input type="number" min="1" max="5" id="c1r2" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c2r2" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c3r2" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c4r2" oninput="calcularTotales()"></td>
+                <td id="totalr2">0.00</td>
+            </tr>
+            <tr>
+                <td>Transparencia</td>
+                <td><input type="number" min="1" max="5" id="c1r3" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c2r3" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c3r3" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c4r3" oninput="calcularTotales()"></td>
+                <td id="totalr3">0.00</td>
+            </tr>
+            <tr>
+                <td>Restricciones / Sanciones</td>
+                <td><input type="number" min="1" max="5" id="c1r4" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c2r4" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c3r4" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c4r4" oninput="calcularTotales()"></td>
+                <td id="totalr4">0.00</td>
+            </tr>
+            <tr>
+                <td>Código de Conducta</td>
+                <td><input type="number" min="1" max="5" id="c1r5" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c2r5" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c3r5" oninput="calcularTotales()"></td>
+                <td><input type="number" min="1" max="5" id="c4r5" oninput="calcularTotales()"></td>
+                <td id="totalr5">0.00</td>
+            </tr>
+            <tr>
+                <td>Promedio total / alternativa</td>
+                <td colspan="4"></td>
+                <td id="promedioTotal">0.00</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <script>
+        function calcularTotales() {
+            const pesos = [0.35, 0.25, 0.25, 0.15];
+            let totals = [];
+            
+            for (let i = 1; i <= 5; i++) {
+                let total = 0;
+                for (let j = 1; j <= 4; j++) {
+                    let valor = parseFloat(document.getElementById(`c${j}r${i}`).value) || 0;
+                    total += valor * pesos[j-1];
+                }
+                document.getElementById(`totalr${i}`).innerText = total.toFixed(2);
+                totals.push(total);
+            }
+            
+            const promedio = (totals.reduce((a, b) => a + b, 0) / 5).toFixed(2);
+            document.getElementById('promedioTotal').innerText = promedio;
+        }
+    </script>
+</body>
+</html>
